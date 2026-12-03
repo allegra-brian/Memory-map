@@ -1,0 +1,146 @@
+@import 'tailwindcss';
+
+/*
+ * Theme tokens. Components use these through the Tailwind color names mapped
+ * in @theme below (bg-page, bg-card, text-ink, text-muted, border-line,
+ * bg-accent, ...). Dark values apply when the OS prefers dark (unless the
+ * user forced light) or when the user forced dark.
+ */
+:root {
+  color-scheme: light;
+  --mm-page: #eef0f4;
+  --mm-card: #ffffff;
+  --mm-raised: #f3f5f8;
+  --mm-hover: #e9ecf1;
+  --mm-ink: #1b1d21;
+  --mm-muted: #5c6470;
+  --mm-line: #dde1e7;
+  --mm-accent: #1f63d6;
+  --mm-accent-hover: #1752b5;
+  --mm-accent-ink: #ffffff;
+  --mm-accent-soft: #e6eefc;
+  --mm-accent-soft-ink: #1a4fae;
+  --mm-suggest: #7444c9;
+  --mm-suggest-soft: #f4effd;
+  --mm-mark: #fff1a8;
+  --mm-mark-ink: #1b1d21;
+  --mm-danger: #c62f2f;
+  --mm-focus: #1f63d6;
+  --mm-shadow: 0 1px 2px rgb(16 24 40 / 0.06), 0 2px 8px rgb(16 24 40 / 0.06);
+  --mm-shadow-lg: 0 12px 40px rgb(16 24 40 / 0.22);
+  --mm-scrim: rgb(15 18 24 / 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --mm-page: #17181b;
+    --mm-card: #232428;
+    --mm-raised: #2c2e33;
+    --mm-hover: #33363c;
+    --mm-ink: #e7e9ec;
+    --mm-muted: #a3a9b2;
+    --mm-line: #3a3d43;
+    --mm-accent: #5b9bff;
+    --mm-accent-hover: #7cafff;
+    --mm-accent-ink: #0d1626;
+    --mm-accent-soft: #1d2c46;
+    --mm-accent-soft-ink: #a9c8ff;
+    --mm-suggest: #b99bf5;
+    --mm-suggest-soft: #2a2340;
+    --mm-mark: #5c4d0e;
+    --mm-mark-ink: #fff6cc;
+    --mm-danger: #ff7b7b;
+    --mm-focus: #7cafff;
+    --mm-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 8px rgb(0 0 0 / 0.25);
+    --mm-shadow-lg: 0 12px 40px rgb(0 0 0 / 0.6);
+    --mm-scrim: rgb(0 0 0 / 0.6);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --mm-page: #17181b;
+  --mm-card: #232428;
+  --mm-raised: #2c2e33;
+  --mm-hover: #33363c;
+  --mm-ink: #e7e9ec;
+  --mm-muted: #a3a9b2;
+  --mm-line: #3a3d43;
+  --mm-accent: #5b9bff;
+  --mm-accent-hover: #7cafff;
+  --mm-accent-ink: #0d1626;
+  --mm-accent-soft: #1d2c46;
+  --mm-accent-soft-ink: #a9c8ff;
+  --mm-suggest: #b99bf5;
+  --mm-suggest-soft: #2a2340;
+  --mm-mark: #5c4d0e;
+  --mm-mark-ink: #fff6cc;
+  --mm-danger: #ff7b7b;
+  --mm-focus: #7cafff;
+  --mm-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 8px rgb(0 0 0 / 0.25);
+  --mm-shadow-lg: 0 12px 40px rgb(0 0 0 / 0.6);
+  --mm-scrim: rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --color-page: var(--mm-page);
+  --color-card: var(--mm-card);
+  --color-raised: var(--mm-raised);
+  --color-hover: var(--mm-hover);
+  --color-ink: var(--mm-ink);
+  --color-muted: var(--mm-muted);
+  --color-line: var(--mm-line);
+  --color-accent: var(--mm-accent);
+  --color-accent-hover: var(--mm-accent-hover);
+  --color-accent-ink: var(--mm-accent-ink);
+  --color-accent-soft: var(--mm-accent-soft);
+  --color-accent-soft-ink: var(--mm-accent-soft-ink);
+  --color-suggest: var(--mm-suggest);
+  --color-suggest-soft: var(--mm-suggest-soft);
+  --color-danger: var(--mm-danger);
+  --color-scrim: var(--mm-scrim);
+  --shadow-card: var(--mm-shadow);
+  --shadow-pop: var(--mm-shadow-lg);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--mm-page);
+  color: var(--mm-ink);
+  font-family: var(--font-sans);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mm-focus);
+  outline-offset: 2px;
+}
+
+mark {
+  background: var(--mm-mark);
+  color: var(--mm-mark-ink);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* Dashed outline marks a guessed value that still needs a decision. */
+.suggested {
+  border: 1.5px dashed var(--mm-suggest);
+  background: var(--mm-suggest-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

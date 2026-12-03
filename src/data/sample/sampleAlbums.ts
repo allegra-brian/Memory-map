@@ -827,8 +827,13 @@ function sampleSourceUrl(def: SampleAlbumDef): string {
   return `https://www.facebook.com/media/set/?set=a.${100000000000 + def.n}`;
 }
 
+/** Sample albums list at least this many photos (extras are uncaptioned, as many real photos are). */
+const MIN_SAMPLE_PHOTOS = 8;
+
 function buildPhotos(def: SampleAlbumDef, albumId: string): Photo[] {
-  return def.captions.map((caption, i) => {
+  const total = Math.min(def.count, Math.max(MIN_SAMPLE_PHOTOS, def.captions.length));
+  const captions = Array.from({ length: total }, (_, i) => def.captions[i] ?? '');
+  return captions.map((caption, i) => {
     const id = `${albumId}-p${i + 1}`;
     const h = hashString(id);
     const motif = def.motifs[i % def.motifs.length] ?? 'camera';
@@ -837,8 +842,9 @@ function buildPhotos(def: SampleAlbumDef, albumId: string): Photo[] {
       id,
       albumId,
       caption,
-      likeCount: 4 + (h % 90),
-      commentCount: (h >>> 8) % 24,
+      // Uncaptioned extras get fewer reactions, so captioned photos usually make the top five.
+      likeCount: caption ? 4 + (h % 90) : h % 40,
+      commentCount: caption ? (h >>> 8) % 24 : (h >>> 8) % 6,
       imageUrl: sampleThumbnail(id, motif),
       ...(postedBy ? { postedBy } : {}),
     };
